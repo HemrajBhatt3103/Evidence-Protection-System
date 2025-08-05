@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evidence Protection System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1e3a8a">
+</head>
+
+<body>
+    <div id="app">
+        <!-- Login Screen -->
+        <div id="login-screen" class="screen active">
+            <div class="login-container">
+                <div class="logo">
+                    <h1>🔒 Evidence Protection System</h1>
+                </div>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Login</button>
+                </form>
+                <div id="login-error" class="error-message"></div>
+            </div>
+        </div>
+
+        <!-- Main Dashboard -->
+        <div id="dashboard-screen" class="screen">
+            <header class="header">
+                <div class="header-content">
+                    <h1>Evidence Protection System</h1>
+                    <div class="user-info">
+                        <span id="user-name"></span>
+                        <span id="user-role" class="role-badge"></span>
+                        <button id="logout-btn" class="btn btn-secondary">Logout</button>
+                    </div>
+                </div>
+            </header>
+
+            <nav class="nav-tabs">
+                <button class="nav-tab active" data-tab="evidence">Evidence</button>
+                <button class="nav-tab" data-tab="logs" id="logs-tab">Logs</button>
+                <button class="nav-tab" data-tab="users" id="users-tab">Users</button>
+            </nav>
+
+            <!-- Evidence Tab -->
+            <div id="evidence-tab" class="tab-content active">
+                <div class="tab-header">
+                    <h2>Evidence Management</h2>
+                    <div class="tab-actions">
+                        <button id="search-evidence-btn" class="btn btn-secondary">Search Evidence</button>
+                        <button id="add-evidence-btn" class="btn btn-primary">Add Evidence</button>
+                        <button id="add-room-log-btn" class="btn btn-primary">Evidence Room Log</button>
+                        <button id="add-movement-log-btn" class="btn btn-primary">Movement Log</button>
+                        <button id="verify-blockchain-btn" class="btn btn-secondary">Verify Blockchain</button>
+                    </div>
+                </div>
+                <div class="evidence-list" id="evidence-list">
+                    <!-- Evidence items will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Logs Tab -->
+            <div id="logs-tab-content" class="tab-content">
+                <div class="tab-header">
+                    <h2>System Logs</h2>
+                    <div class="log-filters">
+                        <select id="log-type-filter">
+                            <option value="audit">Audit Logs</option>
+                            <option value="evidence-access">Evidence Access</option>
+                        </select>
+                        <select id="log-action-filter">
+                            <option value="">All Actions</option>
+                            <option value="login">Login</option>
+                            <option value="view_evidence">View Evidence</option>
+                            <option value="add_evidence">Add Evidence</option>
+                            <option value="update_evidence_status">Update Evidence</option>
+                        </select>
+                        <input type="date" id="log-date-filter" placeholder="Filter by date">
+                        <button id="refresh-logs-btn" class="btn btn-secondary">Refresh</button>
+                        <button id="clear-filters-btn" class="btn btn-secondary">Clear Filters</button>
+                    </div>
+                </div>
+                <div class="logs-summary" id="logs-summary">
+                    <!-- Summary will be shown here -->
+                </div>
+                <div class="logs-list" id="logs-list">
+                    <!-- Logs will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Users Tab -->
+            <div id="users-tab-content" class="tab-content">
+                <div class="tab-header">
+                    <h2>User Management</h2>
+                    <button id="add-user-btn" class="btn btn-primary">Add User</button>
+                </div>
+                <div class="users-list" id="users-list">
+                    <!-- Users will be loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Add Evidence Modal -->
+        <div id="add-evidence-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Add New Evidence</h3>
+                    <span class="close">&times;</span>
+                </div>
+                <form id="add-evidence-form">
+                    <div class="form-group">
+                        <label for="case-number">Case Number</label>
+                        <input type="text" id="case-number" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="evidence-number">Evidence Number</label>
+                        <input type="text" id="evidence-number" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="description">Description</label>
+                        <textarea id="description" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="evidence-type">Type</label>
+                        <select id="evidence-type" required>
+                            <option value="">Select Type</option>
+                            <option value="physical">Physical Evidence</option>
+                            <option value="digital">Digital Evidence</option>
+                            <option value="biological">Biological Evidence</option>
+                            <option value="document">Document</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="location-found">Location Found</label>
+                        <input type="text" id="location-found">
+                    </div>
+                    <div class="form-group">
+                        <label for="date-collected">Date & Time Collected</label>
+                        <input type="datetime-local" id="date-collected" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="item-count">Item Count</label>
+                        <input type="number" id="item-count" min="1" value="1">
+                    </div>
+                    <div class="form-group">
+                        <label for="size">Size/Dimensions</label>
+                        <input type="text" id="size" placeholder="e.g., 10cm x 5cm">
+                    </div>
+                    <div class="form-group">
+                        <label for="investigating-officer-name">Investigating Officer Name</label>
+                        <input type="text" id="investigating-officer-name">
+                    </div>
+                    <div class="form-group">
+                        <label for="investigating-officer-id">Investigating Officer ID</label>
+                        <input type="text" id="investigating-officer-id">
+                    </div>
+                    <div class="form-group">
+                        <label for="forensic-officer-name">Forensic Officer Name</label>
+                        <input type="text" id="forensic-officer-name">
+                    </div>
+                    <div class="form-group">
+                        <label for="forensic-officer-id">Forensic Officer ID</label>
+                        <input type="text" id="forensic-officer-id">
+                    </div>
+                    <div class="form-group">
+                        <label for="notes">Notes</label>
+                        <textarea id="notes"></textarea>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-secondary" id="cancel-evidence">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Add Evidence</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Evidence Room Log Modal -->
+        <div id="evidence-room-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Evidence Room Log</h3>
+                    <span class="close">&times;</span>
+                </div>
+                <form id="evidence-room-form">
+                    <div class="form-group">
+                        <label for="room-action">Action</label>
+                        <select id="room-action" required>
+                            <option value="">Select Action</option>
+                            <option value="entry">Entry</option>
+                            <option value="exit">Exit</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="room-item-count">Item Count</label>
+                        <input type="number" id="room-item-count" min="1">
+                    </div>
+                    <div class="form-group">
+                        <label for="room-size">Size</label>
+                        <input type="text" id="room-size">
+                    </div>
+                    <div class="form-group">
+                        <label for="room-storage-location">Storage Location</label>
+                        <input type="text" id="room-storage-location">
+                    </div>
+                    <div class="form-group">
+                        <label for="officer-taking-name">Officer Taking/Storing Name</label>
+                        <input type="text" id="officer-taking-name">
+                    </div>
+                    <div class="form-group">
+                        <label for="officer-taking-id">Officer Taking/Storing ID</label>
+                        <input type="text" id="officer-taking-id">
+                    </div>
+                    <div class="form-group">
+                        <label for="evidence-room-officer-name">Evidence Room Officer Name</label>
+                        <input type="text" id="evidence-room-officer-name">
+                    </div>
+                    <div class="form-group">
+                        <label for="evidence-room-officer-id">Evidence Room Officer ID</label>
+                        <input type="text" id="evidence-room-officer-id">
+                    </div>
+                    <div class="form-group">
+                        <label for="room-reason">Reason</label>
+                        <textarea id="room-reason"></textarea>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-secondary" id="cancel-room-log">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Add Log</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Movement Log Modal -->
+        <div id="movement-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Evidence Movement Log</h3>
+                    <span class="close">&times;</span>
+                </div>
+                <form id="movement-form">
+                    <div class="form-group">
+                        <label for="movement-source">Source</label>
+                        <input type="text" id="movement-source" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="movement-destination">Destination</label>
+                        <input type="text" id="movement-destination" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="movement-item-count">Item Count</label>
+                        <input type="number" id="movement-item-count" min="1">
+                    </div>
+                    <div class="form-group">
+                        <label for="movement-size">Size</label>
+                        <input type="text" id="movement-size">
+                    </div>
+                    <div class="form-group">
+                        <label for="assigned-officer-name">Assigned Officer Name</label>
+                        <input type="text" id="assigned-officer-name">
+                    </div>
+                    <div class="form-group">
+                        <label for="assigned-officer-id">Assigned Officer ID</label>
+                        <input type="text" id="assigned-officer-id">
+                    </div>
+                    <div class="form-group">
+                        <label for="movement-reason">Reason</label>
+                        <textarea id="movement-reason"></textarea>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-secondary" id="cancel-movement">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Add Movement Log</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Search Evidence Modal -->
+        <div id="search-evidence-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Search Evidence</h3>
+                    <span class="close">&times;</span>
+                </div>
+                <form id="search-evidence-form">
+                    <div class="form-group">
+                        <label for="search-evidence-id">Evidence ID/Number</label>
+                        <input type="text" id="search-evidence-id" required>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-secondary" id="cancel-search">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Search</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Add User Modal -->
+        <div id="add-user-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Add New User</h3>
+                    <span class="close">&times;</span>
+                </div>
+                <form id="add-user-form">
+                    <div class="form-group">
+                        <label for="new-username">Username</label>
+                        <input type="text" id="new-username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="new-email">Email</label>
+                        <input type="email" id="new-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="new-password">Password</label>
+                        <input type="password" id="new-password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="new-role">Role</label>
+                        <select id="new-role" required>
+                            <option value="">Select Role</option>
+                            <option value="police">Police</option>
+                            <option value="evidence_room">Evidence Room</option>
+                            <option value="forensic_staff">Forensic Staff</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="new-full-name">Full Name</label>
+                        <input type="text" id="new-full-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="new-badge-number">Badge Number</label>
+                        <input type="text" id="new-badge-number">
+                    </div>
+                    <div class="form-group">
+                        <label for="new-department">Department</label>
+                        <input type="text" id="new-department">
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-secondary" id="cancel-user">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Add User</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

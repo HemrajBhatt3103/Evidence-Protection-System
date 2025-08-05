@@ -1,0 +1,31 @@
+{
+  "name": "Evidence Protection System",
+  "short_name": "EPS",
+  "description": "Cross-platform evidence management system for law enforcement",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1e3a8a",
+  "theme_color": "#1e3a8a",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgdmlld0JveD0iMCAwIDE5MiAxOTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIiBmaWxsPSIjMWUzYThhIi8+CjxwYXRoIGQ9Ik05NiA0OEM3NC4xIDQ4IDU2IDY2LjEgNTYgODhWMTQ0QzU2IDE0NC42IDU2LjQgMTQ1IDU3IDE0NUgxMzVDMTM1LjYgMTQ1IDEzNiAxNDQuNiAxMzYgMTQ0Vjg4QzEzNiA2Ni4xIDExNy45IDQ4IDk2IDQ4WiIgZmlsbD0id2hpdGUiLz4KPHA+YXRoIGQ9Ik05NiA2NEMxMDguMSA2NCAxMTggNzMuOSAxMTggODZWMTI5SDc0Vjg2Qzc0IDczLjkgODMuOSA2NCA5NiA2NFoiIGZpbGw9IiMxZTNhOGEiLz4KPC9zdmc+",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgdmlld0JveD0iMCAwIDUxMiA1MTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiBmaWxsPSIjMWUzYThhIi8+CjxwYXRoIGQ9Ik0yNTYgMTI4QzE5OC4xIDEyOCAxNTIgMTc0LjEgMTUyIDIzMlYzODRDMTUyIDM4NS42IDE1My40IDM4NyAxNTUgMzg3SDM1N0MzNTguNiAzODcgMzYwIDM4NS42IDM2MCAzODRWMjMyQzM2MCAxNzQuMSAzMTMuOSAxMjggMjU2IDEyOFoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik0yNTYgMTcwQzI4OS4xIDE3MCAzMTYgMTk2LjkgMzE2IDIzMFYzNDNIMTk2VjIzMEMxOTYgMTk2LjkgMjIyLjkgMTcwIDI1NiAxNzBaIiBmaWxsPSIjMWUzYThhIi8+Cjwvc3ZnPg==",
+      "sizes": "512x512",
+      "type": "image/svg+xml"
+    }
+  ],
+  "categories": ["productivity", "business"],
+  "screenshots": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIwIiBoZWlnaHQ9IjU2OCIgdmlld0JveD0iMCAwIDMyMCA1NjgiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIzMjAiIGhlaWdodD0iNTY4IiBmaWxsPSIjZjVmNWY1Ii8+CjxyZWN0IHk9IjAiIHdpZHRoPSIzMjAiIGhlaWdodD0iNjQiIGZpbGw9IiMxZTNhOGEiLz4KPHR4dCB4PSIxNjAiIHk9IjQwIiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE4Ij5FdmlkZW5jZSBTeXN0ZW08L3RleHQ+Cjwvc3ZnPg==",
+      "sizes": "320x568",
+      "type": "image/svg+xml",
+      "form_factor": "narrow"
+    }
+  ]
+}
